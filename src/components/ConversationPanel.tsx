@@ -9,6 +9,7 @@ import {
   IconButton,
   Button,
   Flex,
+  Textarea,
 } from "@chakra-ui/react";
 import { useEffect, useRef, useState } from "react";
 import { Contact, Conversation } from "../types";
@@ -102,7 +103,7 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
             p={3}
             maxWidth="70%"
           >
-            <Text>{msg.text}</Text>
+            <Text whiteSpace="pre-wrap">{msg.text}</Text>
             <Text
               fontSize="xs"
               color="var(--color-muted)"
@@ -120,27 +121,34 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
         <Box ref={messagesEndRef} />
       </VStack>
 
-      {/* Input */}
       <Box p={4}>
         <Flex
           w="full"
           h="full"
           border="1px solid var(--color-divider)"
-          borderRadius="base"
+          borderRadius="8px"
           height="15vh"
           flexDirection="column"
           justifyContent="space-between"
           p={2}
         >
-          <Input
+          <Textarea
             placeholder="Type a message..."
             value={input}
-            border="none"
-            _focusVisible={{ border: "none" }}
             onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                handleSend();
+              }
+            }}
             color="var(--color-text)"
             _placeholder={{ color: "var(--color-placeholder)" }}
+            border="none"
+            _focusVisible={{ border: "none" }}
+            resize="none"
           />
+
           <Flex justifyContent="space-between" alignItems="center" p={2}>
             <HStack spacing={2} px={4} pt={2} pb={4} flexWrap="wrap">
               {placeholderFields.map((field) => {
