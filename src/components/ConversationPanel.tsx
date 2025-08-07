@@ -25,12 +25,24 @@ const placeholderFields = ["first_name", "last_name", "city", "phone"];
 function ConversationPanel({ contact, conversation, sendMessage }: Props) {
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "auto";
+      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+    }
+  }, [input]);
 
   useEffect(() => {
     if (messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({ behavior: "auto" });
     }
   }, [conversation.messages]);
+
+  useEffect(() => {
+    setInput("");
+  }, [conversation.phone]);
 
   const handleSend = () => {
     if (!input.trim()) return;
@@ -169,12 +181,12 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
           h="full"
           border="1px solid var(--color-divider)"
           borderRadius="8px"
-          height="20vh"
           flexDirection="column"
           justifyContent="space-between"
           p={2}
         >
           <Textarea
+            ref={textareaRef}
             placeholder="Type a message..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -189,7 +201,8 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
             border="none"
             _focusVisible={{ border: "none" }}
             resize="none"
-            minH={10}
+            minHeight="60px"
+            maxHeight="200px"
           />
 
           <Flex justifyContent="space-between" alignItems="center">
