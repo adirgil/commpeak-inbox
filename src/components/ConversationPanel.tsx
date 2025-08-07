@@ -5,10 +5,12 @@ import {
   Text,
   VStack,
   Input,
-  Button,
+  Icon,
+  IconButton,
 } from "@chakra-ui/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Contact, Conversation } from "../types";
+import { IoMdSend } from "react-icons/io";
 
 type Props = {
   contact: Contact;
@@ -18,6 +20,13 @@ type Props = {
 
 function ConversationPanel({ contact, conversation, sendMessage }: Props) {
   const [input, setInput] = useState("");
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [conversation.messages]);
 
   const handleSend = () => {
     if (!input.trim()) return;
@@ -94,6 +103,7 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
             </Text>
           </Box>
         ))}
+        <Box ref={messagesEndRef} />
       </VStack>
 
       {/* Input */}
@@ -105,9 +115,18 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
           color="var(--color-text)"
           _placeholder={{ color: "var(--color-placeholder)" }}
         />
-        <Button colorScheme="blue" onClick={handleSend}>
-          Send
-        </Button>
+
+        <IconButton
+          aria-label="Send message"
+          icon={<Icon as={IoMdSend} boxSize={5} />}
+          bg="blue.500"
+          color="white"
+          borderRadius="base"
+          onClick={handleSend}
+          isDisabled={!input.trim()}
+          _hover={{ bg: "blue.600" }}
+          _disabled={{ bg: "gray.300", cursor: "not-allowed" }}
+        />
       </HStack>
     </VStack>
   );
