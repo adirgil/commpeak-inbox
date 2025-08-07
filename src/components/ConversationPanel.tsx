@@ -7,6 +7,8 @@ import {
   Input,
   Icon,
   IconButton,
+  Button,
+  Flex,
 } from "@chakra-ui/react";
 import { useEffect, useRef, useState } from "react";
 import { Contact, Conversation } from "../types";
@@ -17,6 +19,8 @@ type Props = {
   conversation: Conversation;
   sendMessage: (phone: string, message: string) => void;
 };
+
+const placeholderFields = ["first_name", "last_name", "city", "phone"];
 
 function ConversationPanel({ contact, conversation, sendMessage }: Props) {
   const [input, setInput] = useState("");
@@ -38,6 +42,16 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
 
     sendMessage(contact.phone, replacedText);
     setInput("");
+  };
+
+  const insertPlaceholder = (placeholder: string) => {
+    const cursorPos =
+      (document.activeElement as HTMLInputElement)?.selectionStart ??
+      input.length;
+    const before = input.slice(0, cursorPos);
+    const after = input.slice(cursorPos);
+    const toInsert = `[${placeholder}]`;
+    setInput(before + toInsert + after);
   };
 
   return (
@@ -107,27 +121,58 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
       </VStack>
 
       {/* Input */}
-      <HStack p={4} borderTop="1px solid var(--color-divider)">
-        <Input
-          placeholder="Type a message..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          color="var(--color-text)"
-          _placeholder={{ color: "var(--color-placeholder)" }}
-        />
-
-        <IconButton
-          aria-label="Send message"
-          icon={<Icon as={IoMdSend} boxSize={5} />}
-          bg="blue.500"
-          color="white"
+      <Box p={4}>
+        <Flex
+          w="full"
+          h="full"
+          border="1px solid var(--color-divider)"
           borderRadius="base"
-          onClick={handleSend}
-          isDisabled={!input.trim()}
-          _hover={{ bg: "blue.600" }}
-          _disabled={{ bg: "gray.300", cursor: "not-allowed" }}
-        />
-      </HStack>
+          height="15vh"
+          flexDirection="column"
+          justifyContent="space-between"
+          p={2}
+        >
+          <Input
+            placeholder="Type a message..."
+            value={input}
+            border="none"
+            _focusVisible={{ border: "none" }}
+            onChange={(e) => setInput(e.target.value)}
+            color="var(--color-text)"
+            _placeholder={{ color: "var(--color-placeholder)" }}
+          />
+          <Flex justifyContent="space-between" alignItems="center" p={2}>
+            <HStack spacing={2} px={4} pt={2} pb={4} flexWrap="wrap">
+              {placeholderFields.map((field) => {
+                const isUsed = input.includes(`[${field}]`);
+                return (
+                  <Button
+                    key={field}
+                    size="sm"
+                    variant={isUsed ? "solid" : "outline"}
+                    colorScheme="blue"
+                    borderRadius="full"
+                    onClick={() => insertPlaceholder(field)}
+                  >
+                    {field}
+                  </Button>
+                );
+              })}
+            </HStack>
+            <IconButton
+              aria-label="Send message"
+              icon={<Icon as={IoMdSend} boxSize={5} />}
+              bg="blue.500"
+              color="white"
+              borderRadius="base"
+              onClick={handleSend}
+              isDisabled={!input.trim()}
+              _hover={{ bg: "blue.600" }}
+              _disabled={{ bg: "gray.300", cursor: "not-allowed" }}
+            />
+          </Flex>
+        </Flex>
+      </Box>
     </VStack>
   );
 }
