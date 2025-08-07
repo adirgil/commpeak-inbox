@@ -16,7 +16,7 @@ function InboxLayout() {
   return (
     <Flex height="100vh" border={"6px solid var(--color-divider)"}>
       <Box
-        width={{ base: "100%", md: "30%" }}
+        width="30%"
         borderRight="1px solid var(--color-divider)"
         overflowY="auto"
       >

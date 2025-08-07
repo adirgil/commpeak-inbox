@@ -28,7 +28,7 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
 
   useEffect(() => {
     if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+      messagesEndRef.current.scrollIntoView({ behavior: "auto" });
     }
   }, [conversation.messages]);
 
@@ -169,7 +169,7 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
           h="full"
           border="1px solid var(--color-divider)"
           borderRadius="8px"
-          height="15vh"
+          height="20vh"
           flexDirection="column"
           justifyContent="space-between"
           p={2}
@@ -189,9 +189,10 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
             border="none"
             _focusVisible={{ border: "none" }}
             resize="none"
+            minH={10}
           />
 
-          <Flex justifyContent="space-between" alignItems="center" p={2}>
+          <Flex justifyContent="space-between" alignItems="center">
             <HStack spacing={2} px={4} pt={2} pb={4} flexWrap="wrap">
               {placeholderFields.map((field) => {
                 const isUsed = input.includes(`[${field}]`);
