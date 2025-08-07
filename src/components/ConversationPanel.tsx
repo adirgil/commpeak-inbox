@@ -86,10 +86,9 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
         </Box>
       </HStack>
 
-      {/* Messages */}
       <VStack
         flex="1"
-        p={4}
+        px={4}
         spacing={3}
         overflowY="auto"
         align="stretch"
@@ -105,19 +104,21 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
             return (
               <React.Fragment key={index}>
                 {showDateDivider && (
-                  <HStack position="relative" justify="center" my={4}>
+                  <HStack
+                    position="sticky"
+                    top="0"
+                    zIndex={2}
+                    bg="var(--color-bg)"
+                    justify="center"
+                    my={2}
+                    p={4}
+                  >
                     <Box
                       flex="1"
                       borderBottom="1px solid var(--color-divider)"
                       height="1px"
                     />
-                    <Text
-                      px={3}
-                      fontSize="sm"
-                      color="var(--color-muted)"
-                      bg="var(--color-bg)"
-                      zIndex={1}
-                    >
+                    <Text px={3} fontSize="sm" color="var(--color-muted)">
                       {msgDate}
                     </Text>
                     <Box
