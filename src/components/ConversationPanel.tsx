@@ -4,14 +4,13 @@ import {
   HStack,
   Text,
   VStack,
-  Input,
   Icon,
   IconButton,
   Button,
   Flex,
   Textarea,
 } from "@chakra-ui/react";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Contact, Conversation } from "../types";
 import { IoMdSend } from "react-icons/io";
 
@@ -55,9 +54,16 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
     setInput(before + toInsert + after);
   };
 
+  const formatDate = (iso: string) => {
+    const date = new Date(iso);
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const year = date.getFullYear();
+    return `${day}.${month}.${year}`;
+  };
+
   return (
     <VStack align="stretch" height="100%" spacing={0}>
-      {/* Header */}
       <HStack
         height={20}
         p={4}
@@ -89,35 +95,70 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
         align="stretch"
         bg="var(--color-bg)"
       >
-        {conversation.messages.map((msg, index) => (
-          <Box
-            key={index}
-            alignSelf={msg.sender === "me" ? "flex-end" : "flex-start"}
-            bg={
-              msg.sender === "me"
-                ? "var(--color-active)"
-                : "var(--color-incoming)"
-            }
-            color="var(--color-text)"
-            borderRadius="lg"
-            p={3}
-            maxWidth="70%"
-          >
-            <Text whiteSpace="pre-wrap">{msg.text}</Text>
-            <Text
-              fontSize="xs"
-              color="var(--color-muted)"
-              mt={1}
-              textAlign="right"
-            >
-              {new Date(msg.timestamp).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: false,
-              })}
-            </Text>
-          </Box>
-        ))}
+        {(() => {
+          let lastRenderedDate = "";
+          return conversation.messages.map((msg, index) => {
+            const msgDate = formatDate(msg.timestamp);
+            const showDateDivider = msgDate !== lastRenderedDate;
+            lastRenderedDate = msgDate;
+
+            return (
+              <React.Fragment key={index}>
+                {showDateDivider && (
+                  <HStack position="relative" justify="center" my={4}>
+                    <Box
+                      flex="1"
+                      borderBottom="1px solid var(--color-divider)"
+                      height="1px"
+                    />
+                    <Text
+                      px={3}
+                      fontSize="sm"
+                      color="var(--color-muted)"
+                      bg="var(--color-bg)"
+                      zIndex={1}
+                    >
+                      {msgDate}
+                    </Text>
+                    <Box
+                      flex="1"
+                      borderBottom="1px solid var(--color-divider)"
+                      height="1px"
+                    />
+                  </HStack>
+                )}
+
+                <Box
+                  alignSelf={msg.sender === "me" ? "flex-end" : "flex-start"}
+                  bg={
+                    msg.sender === "me"
+                      ? "var(--color-active)"
+                      : "var(--color-incoming)"
+                  }
+                  color="var(--color-text)"
+                  borderRadius="lg"
+                  p={3}
+                  maxWidth="70%"
+                >
+                  <Text whiteSpace="pre-wrap">{msg.text}</Text>
+                  <Text
+                    fontSize="xs"
+                    color="var(--color-muted)"
+                    mt={1}
+                    textAlign="right"
+                  >
+                    {new Date(msg.timestamp).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: false,
+                    })}
+                  </Text>
+                </Box>
+              </React.Fragment>
+            );
+          });
+        })()}
+
         <Box ref={messagesEndRef} />
       </VStack>
 
