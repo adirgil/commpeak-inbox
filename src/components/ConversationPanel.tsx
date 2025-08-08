@@ -68,6 +68,17 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
 
   const formatDate = (iso: string) => {
     const date = new Date(iso);
+    const today = new Date();
+
+    const isSameDay =
+      date.getDate() === today.getDate() &&
+      date.getMonth() === today.getMonth() &&
+      date.getFullYear() === today.getFullYear();
+
+    if (isSameDay) {
+      return "Today";
+    }
+
     const day = String(date.getDate()).padStart(2, "0");
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const year = date.getFullYear();
