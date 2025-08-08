@@ -11,7 +11,7 @@ import {
   InputGroup,
   InputLeftElement,
 } from "@chakra-ui/react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useInbox } from "../context/InboxContext";
 import { SearchIcon } from "@chakra-ui/icons";
 
@@ -20,16 +20,20 @@ function ContactList() {
     useInbox();
   const [search, setSearch] = useState("");
 
-  const filteredContacts = contacts.filter((contact) => {
-    const fullName = `${contact.first_name} ${contact.last_name}`.toLowerCase();
-    return (
-      fullName.includes(search.toLowerCase()) || contact.phone.includes(search)
-    );
-  });
+  const filteredContacts = useMemo(() => {
+    return contacts.filter((contact) => {
+      const fullName =
+        `${contact.first_name} ${contact.last_name}`.toLowerCase();
+      return (
+        fullName.includes(search.toLowerCase()) ||
+        contact.phone.includes(search)
+      );
+    });
+  }, [contacts, search]);
 
   const getLastMessage = (phone: string) => {
-    const conv = conversations.find((c) => c.phone === phone);
-    return conv?.messages[conv.messages.length - 1];
+    const lastMessage = conversations.find((c) => c.phone === phone);
+    return lastMessage?.messages[lastMessage.messages.length - 1];
   };
 
   return (

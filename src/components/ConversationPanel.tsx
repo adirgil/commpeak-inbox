@@ -10,7 +10,7 @@ import {
   Flex,
   Textarea,
 } from "@chakra-ui/react";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Contact, Conversation } from "../types";
 import { IoMdSend } from "react-icons/io";
 
@@ -56,15 +56,18 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
     setInput("");
   };
 
-  const insertPlaceholder = (placeholder: string) => {
-    const cursorPos =
-      (document.activeElement as HTMLInputElement)?.selectionStart ??
-      input.length;
-    const before = input.slice(0, cursorPos);
-    const after = input.slice(cursorPos);
-    const toInsert = `[${placeholder}]`;
-    setInput(before + toInsert + after);
-  };
+  const insertPlaceholder = useCallback(
+    (placeholder: string) => {
+      const cursorPos =
+        (document.activeElement as HTMLInputElement)?.selectionStart ??
+        input.length;
+      const before = input.slice(0, cursorPos);
+      const after = input.slice(cursorPos);
+      const toInsert = `[${placeholder}]`;
+      setInput(before + toInsert + after);
+    },
+    [input]
+  );
 
   const formatDate = (iso: string) => {
     const date = new Date(iso);
