@@ -108,7 +108,11 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
       >
         {(() => {
           let lastRenderedDate = "";
-          return conversation.messages.map((msg, index) => {
+          const sortedMessages = [...conversation.messages].sort(
+            (a, b) =>
+              new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+          );
+          return sortedMessages.map((msg, index) => {
             const msgDate = formatDate(msg.timestamp);
             const showDateDivider = msgDate !== lastRenderedDate;
             lastRenderedDate = msgDate;
