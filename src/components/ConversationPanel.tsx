@@ -235,6 +235,7 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
                     colorScheme="blue"
                     borderRadius="full"
                     onClick={() => insertPlaceholder(field)}
+                    onMouseDown={(e) => e.preventDefault()}
                   >
                     {field}
                   </Button>
