@@ -170,6 +170,7 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
                   borderRadius="lg"
                   p={3}
                   maxWidth="70%"
+                  textAlign="start"
                 >
                   <Text whiteSpace="pre-wrap">{msg.text}</Text>
                   <Text
