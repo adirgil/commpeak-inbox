@@ -140,7 +140,7 @@ function ConversationPanel({ contact, conversation, sendMessage }: Props) {
                     zIndex={2}
                     bg="var(--color-bg)"
                     justify="center"
-                    my={2}
+                    mb={2}
                     p={4}
                   >
                     <Box

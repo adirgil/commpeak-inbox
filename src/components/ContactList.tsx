@@ -21,12 +21,11 @@ function ContactList() {
   const [search, setSearch] = useState("");
 
   const filteredContacts = useMemo(() => {
-    return contacts.filter((contact) => {
-      const fullName =
-        `${contact.first_name} ${contact.last_name}`.toLowerCase();
+    return contacts.filter(({ first_name, last_name, phone }) => {
       return (
-        fullName.includes(search.toLowerCase()) ||
-        contact.phone.includes(search)
+        first_name.toLowerCase().includes(search.toLowerCase()) ||
+        last_name.toLowerCase().includes(search.toLowerCase()) ||
+        phone.includes(search)
       );
     });
   }, [contacts, search]);
